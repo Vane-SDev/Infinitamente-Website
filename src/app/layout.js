@@ -27,9 +27,9 @@ export const metadata = {
   ],
   // Etiquetas para WhatsApp/LinkedIn/Twitter
   openGraph: {
-    title: "Dominá la Matemática, Física y Programación | Infinitamente Matemático",
+    title: "Clases online de matemática para que por fin le encuentres la vuelta | Infinitamente Matemático",
     description:
-      "Clases online de Matemática, Física y Programación. Aprobá entendiendo.",
+      "Primaria, secundaria e ingreso. Clases online paso a paso, desde cualquier país de habla hispana.",
     url: "https://infinitamentematematico.com",
     siteName: "Infinitamente Matemático",
     locale: "es_AR",

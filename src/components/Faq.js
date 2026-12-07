@@ -23,13 +23,13 @@ export default function Faq() {
     {
       pregunta: "¿Qué plataforma usamos para las clases online?",
       respuesta:
-        "Las sesiones se dan por Google Meet. Uso una pizarra digital interactiva para que puedas participar como en una clases presencial, ver la resolución de los problemas matemáticos en tiempo real, paso a paso.",
+        "Las sesiones se dan por Google Meet. Uso una pizarra digital interactiva para que puedas participar como en una clase presencial, ver la resolución de los problemas matemáticos en tiempo real, paso a paso.",
     },
     {
       pregunta:
         "¿Se ofrece preparación para exámenes de ingreso o preuniversitarios?",
       respuesta:
-        "Sí. Se hace una preparación intensiva enfocada en los temarios específicos de cada instituto, resolviendo modelos de exámenes para asegurar el nivel necesario.",
+        "Sí. Se hace una preparación intensiva enfocada en los temarios específicos de cada instituto, resolviendo modelos de exámenes para que llegues con el nivel que te piden.",
     },
     {
       pregunta: "¿Puedo tomar una clase de prueba antes de decidirme?",
@@ -53,7 +53,7 @@ export default function Faq() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-brand-dark tracking-tight mb-4">
-            Preguntas Frecuentes
+            Preguntas frecuentes
           </h2>
           <p className="text-lg text-gray-600">
             Todo lo que necesitás saber antes de empezar.
