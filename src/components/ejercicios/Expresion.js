@@ -1,4 +1,4 @@
-import { leerExpresion, parsearExpresion, radicandoSinParentesis } from "@/lib/expresion";
+import { leerExpresion, parsearExpresion, radicandoSinParentesis, sinParentesis } from "@/lib/expresion";
 
 // Dibuja una cuenta: fracciones apiladas, mixtos ("1 3/4"), negativos,
 // paréntesis, corchetes y llaves que se estiran a la altura de lo que
@@ -74,7 +74,7 @@ const tieneGrupo = (nodo) =>
   (nodo.tipo === "potencia" && tieneGrupo(nodo.base)) ||
   (nodo.tipo === "negativo" && tieneGrupo(nodo.valor));
 
-export default function Expresion({ texto, renderCasillero }) {
+export default function Expresion({ texto, renderCasillero, alineacion = "center" }) {
   const nodos = parsearExpresion(texto);
   let indiceCasillero = 0;
 
@@ -90,6 +90,11 @@ export default function Expresion({ texto, renderCasillero }) {
     );
   }
 
+  // Arriba o abajo de una fracción: un número, o con letras (x + 1).
+  function dibujarParte(nodo) {
+    return nodo.tipo === "numero" ? dibujarNumero(nodo) : dibujarLista(sinParentesis(nodo));
+  }
+
   function dibujarLista(lista) {
     return lista.map((nodo, index) => <span key={index} className="inline-flex">{dibujar(nodo)}</span>);
   }
@@ -101,9 +106,16 @@ export default function Expresion({ texto, renderCasillero }) {
       case "fraccion":
         return (
           <span className="inline-flex flex-col items-center leading-none">
-            <span className="px-1">{dibujarNumero(nodo.numerador)}</span>
+            <span className="px-1 inline-flex items-center gap-1 sm:gap-2">{dibujarParte(nodo.numerador)}</span>
             <span aria-hidden="true" className="w-full h-0.5 bg-brand-dark my-1 rounded" />
-            <span className="px-1">{dibujarNumero(nodo.denominador)}</span>
+            <span className="px-1 inline-flex items-center gap-1 sm:gap-2">{dibujarParte(nodo.denominador)}</span>
+          </span>
+        );
+      case "termino":
+        return (
+          <span className="inline-flex items-center">
+            {dibujarNumero(nodo.coef)}
+            {dibujar(nodo.valor)}
           </span>
         );
       case "mixto":
@@ -170,7 +182,7 @@ export default function Expresion({ texto, renderCasillero }) {
     numeros > 11 ? "text-xl sm:text-4xl" : numeros > 8 ? "text-2xl sm:text-4xl" : "text-3xl sm:text-4xl";
 
   return (
-    <div className={`flex items-center justify-center flex-wrap gap-x-2 gap-y-3 sm:gap-4 ${tamanio} font-bold text-brand-dark`}>
+    <div className={`flex items-center ${alineacion === "start" ? "justify-start" : "justify-center"} flex-wrap gap-x-2 gap-y-3 sm:gap-4 ${tamanio} font-bold text-brand-dark`}>
       <span className="sr-only">{leerExpresion(nodos)}</span>
       {dibujarLista(nodos)}
     </div>
