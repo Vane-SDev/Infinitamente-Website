@@ -11,6 +11,10 @@
 // { tipo: "grupo", delimitador, hijos } entre ( ), [ ] o { }
 // { tipo: "potencia", base, exponente } exponente es un nodo numero: "2", "-3", "□"
 // { tipo: "raiz", indice, radicando }  indice 2 (√), 3 (∛) o 4 (∜)
+// { tipo: "termino", coef, valor }     número pegado a una letra o paréntesis: 3x, 0,5x, 2(x + 3)
+//
+// Con letras, la barra arma una fracción con lo que tenga a cada lado:
+// "x/6", "(x + 1)/4" (el paréntesis del numerador no se dibuja).
 //
 // Exponentes: se escriben con superíndices (², ³, ⁰, ⁻²) o con ^ (^4, ^-2, ^□).
 // El menos va pegado al número cuando es el signo (−2/3) y con espacios cuando
@@ -23,10 +27,10 @@ const SIMBOLOS = "()\\[\\]{}√∛∜";
 // casillero y una fracción), fracción, decimal, número o casillero, signo
 // menos pegado, exponente, símbolos y el resto.
 const TOKENS = new RegExp(
-  `(\\d+)\\s+(${N})\\/(${N})|(${N})\\/(${N})|(\\d+,\\d+…?)|(\\d+|□)` +
-    `|([-−])(?=[\\d□(\\[{√∛∜])` +
+  `(\\d+)\\s+(${N})\\/(${N})|(${N})\\/(${N})|(\\d+(?:,\\d+)?|□)(?=[a-z(])|(\\d+,\\d+…?)|(\\d+|□)` +
+    `|([-−])(?=[\\d□(\\[{√∛∜a-z])` +
     `|(\\^-?(?:\\d+|□)|[${SUPERINDICES}]+)` +
-    `|([${SIMBOLOS}])|([^\\s${SIMBOLOS}^${SUPERINDICES}]+)`,
+    `|(\\/)|([${SIMBOLOS}])|([^\\s${SIMBOLOS}^${SUPERINDICES}/]+)`,
   "g",
 );
 
@@ -43,7 +47,7 @@ function normalizarExponente(texto) {
 
 function tokenizar(texto) {
   return [...texto.matchAll(TOKENS)].map(
-    ([, entero, numMixto, denMixto, numerador, denominador, decimal, solo, signo, exponente, simbolo, otro]) => {
+    ([, entero, numMixto, denMixto, numerador, denominador, coef, decimal, solo, signo, exponente, barra, simbolo, otro]) => {
       if (entero) {
         return {
           tipo: "mixto",
@@ -54,7 +58,9 @@ function tokenizar(texto) {
       if (numerador) {
         return { tipo: "fraccion", numerador: numero(numerador), denominador: numero(denominador) };
       }
+      if (coef) return { tipo: "coef", valor: coef };
       if (decimal || solo) return numero(decimal || solo);
+      if (barra) return { tipo: "barra" };
       if (signo) return { tipo: "signo" };
       if (exponente) return { tipo: "exponente", valor: normalizarExponente(exponente) };
       if (simbolo) return { tipo: "simbolo", valor: simbolo };
@@ -76,7 +82,7 @@ function parsearLista(tokens, inicio, cierre) {
   return { nodos, i };
 }
 
-function parsearAtomo(tokens, i) {
+function parsearAtomo(tokens, i, { sinBarra = false } = {}) {
   const token = tokens[i];
   let nodo;
   let siguiente = i + 1;
@@ -95,6 +101,15 @@ function parsearAtomo(tokens, i) {
     return { nodo: { tipo: "negativo", valor: valor.nodo }, i: valor.i };
   } else if (token.tipo === "signo") {
     nodo = { tipo: "operador", valor: "−" };
+  } else if (token.tipo === "coef" && i + 1 < tokens.length) {
+    // 3x, 2x², 2(x + 3): el número queda pegado a lo que multiplica.
+    const valor = parsearAtomo(tokens, i + 1, { sinBarra: true });
+    nodo = { tipo: "termino", coef: numero(token.valor), valor: valor.nodo };
+    siguiente = valor.i;
+  } else if (token.tipo === "coef") {
+    nodo = numero(token.valor);
+  } else if (token.tipo === "barra") {
+    nodo = { tipo: "operador", valor: "/" };
   } else if (token.tipo === "simbolo" || token.tipo === "exponente") {
     // Un cierre o un exponente sueltos se muestran tal cual.
     nodo = { tipo: "operador", valor: token.valor };
@@ -106,6 +121,13 @@ function parsearAtomo(tokens, i) {
   while (tokens[siguiente]?.tipo === "exponente") {
     nodo = { tipo: "potencia", base: nodo, exponente: numero(tokens[siguiente].valor) };
     siguiente++;
+  }
+
+  // Fracción con letras: x/6, (x + 1)/4, 2x/3.
+  if (!sinBarra && tokens[siguiente]?.tipo === "barra" && siguiente + 1 < tokens.length) {
+    const denominador = parsearAtomo(tokens, siguiente + 1, { sinBarra: true });
+    nodo = { tipo: "fraccion", numerador: nodo, denominador: denominador.nodo };
+    siguiente = denominador.i;
   }
   return { nodo, i: siguiente };
 }
@@ -163,7 +185,19 @@ function leerExponente({ valor }) {
   return valor.startsWith("-") ? `elevado a la menos ${valor.slice(1)}` : `elevado a la ${valor}`;
 }
 
+// La parte de arriba o de abajo de una fracción con letras, sin su paréntesis.
+export function sinParentesis(nodo) {
+  return nodo.tipo === "grupo" && nodo.delimitador === "(" ? nodo.hijos : [nodo];
+}
+
 function leerFraccion({ numerador, denominador }) {
+  if (numerador.tipo !== "numero" || denominador.tipo !== "numero") {
+    // x/6 se lee "x sobre 6"; (x + 1)/4, "la fracción x más 1, sobre 4,".
+    if (numerador.tipo !== "grupo" && denominador.tipo !== "grupo") {
+      return `${leerNodo(numerador)} sobre ${leerNodo(denominador)}`;
+    }
+    return `la fracción ${leerExpresion(sinParentesis(numerador))}, sobre ${leerExpresion(sinParentesis(denominador))},`;
+  }
   const nombres = DENOMINADORES[denominador.valor];
   if (nombres && numerador.valor !== "□") {
     return `${numerador.valor} ${numerador.valor === "1" ? nombres[0] : nombres[1]}`;
@@ -181,6 +215,10 @@ function leerNodo(nodo) {
       return `${nodo.entero.valor} ${nodo.entero.valor === "1" ? "entero" : "enteros"} y ${leerFraccion(nodo.fraccion)}`;
     case "negativo":
       return `menos ${leerNodo(nodo.valor)}`;
+    case "termino":
+      return nodo.valor.tipo === "grupo"
+        ? `${leerNumero(nodo.coef)} por ${leerNodo(nodo.valor)}`
+        : `${leerNumero(nodo.coef)} ${leerNodo(nodo.valor)}`;
     case "grupo": {
       const nombre = NOMBRES_GRUPO[nodo.delimitador];
       return `abre ${nombre} ${leerExpresion(nodo.hijos)} cierra ${nombre}`;
@@ -233,6 +271,10 @@ function juntarNumeros(nodo, lista, rol = "número") {
       break;
     case "negativo":
       juntarNumeros(nodo.valor, lista, rol);
+      break;
+    case "termino":
+      juntarNumeros(nodo.coef, lista, "número que multiplica");
+      juntarNumeros(nodo.valor, lista);
       break;
     case "potencia":
       juntarNumeros(nodo.base, lista);

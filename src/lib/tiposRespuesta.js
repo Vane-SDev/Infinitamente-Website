@@ -11,12 +11,20 @@ import {
   parsearFraccion,
   sonEquivalentes,
 } from "./fracciones";
+import {
+  evaluarExpresionLetras,
+  evaluarOpcion,
+  evaluarPlanteoEcuaciones,
+  evaluarSolucion,
+  evaluarVariasSoluciones,
+  letraDe,
+} from "./ecuaciones";
 import { totalPartes } from "./figuras";
 import { textoFraccion, valorDeMarca } from "./recta";
 
 // Cada tipo de respuesta decide:
 // - entrada: qué ve el alumno para responder ("texto", "pintar", "completar",
-//   "comparar", "planteo" o "recta").
+//   "comparar", "planteo", "recta", "elegir" o "ecuaciones").
 // - valorInicial (o una función que lo arma según el ejercicio) y
 //   evaluar(valor, ejercicio): cómo se corrige.
 // - mostrar(valor, ejercicio): cómo se nombra la respuesta en los mensajes.
@@ -27,8 +35,14 @@ import { textoFraccion, valorDeMarca } from "./recta";
 // - pasos (opcional): si el ejercicio se resuelve en varios pasos, una función
 //   que devuelve la lista de pasos, cada uno con los mismos campos que un tipo
 //   más sus pistas. Ver "plantear".
+// - plantilla y etiquetas (opcionales): para "completar", la cuenta con
+//   casilleros cuando no es la operación del ejercicio (ej: "x = □  y = □").
 // Para un tipo nuevo se agrega una entrada acá y el componente Ejercicio no
 // cambia.
+//
+// Errores frecuentes: si un ejercicio tiene erroresFrecuentes
+// ({ "31/3": "Revisá el +5…" }) y la corrección devuelve esa clave, se
+// muestra ese mensaje en lugar del genérico.
 
 const mensajesFormato = {
   vacio: "Escribí tu respuesta antes de comprobar.",
@@ -231,13 +245,170 @@ const tiposRespuesta = {
       ];
     },
   },
+
+  // --- Ecuaciones ---
+
+  // Una solución: acepta "7", "x = 7", fracciones, mixtos y decimales con coma.
+  solucion: {
+    ...tipoTexto,
+    evaluar: evaluarSolucion,
+    placeholder: "Ej: x = 7",
+    ayudaFormato: (ejercicio) =>
+      `Escribí el valor de ${letraDe(ejercicio)}, como "7", "${letraDe(ejercicio)} = 7" o "3/4". Si es negativo, con el menos adelante.`,
+    mensajesError: {
+      ...mensajesFormato,
+      formato: 'No reconozco ese formato. Escribí solo el número, como "7", "−2" o "3/4".',
+      otraLetra: "Usá la misma letra que tiene la ecuación.",
+    },
+    mensajesEquivalente: { sinSimplificar },
+  },
+
+  // Dos soluciones (x² = 49): "7 y −7", "±7" o "7, −7", en cualquier orden.
+  variasSoluciones: {
+    ...tipoTexto,
+    evaluar: evaluarVariasSoluciones,
+    placeholder: "Ej: 3 y −3",
+    ayudaFormato: 'Escribí las soluciones separadas por "y", como "3 y −3", o con ±, como "±3".',
+    textoCorrecto: (texto) => `¡Excelente! Encontraste las dos soluciones: ${texto}.`,
+    mensajesError: {
+      ...mensajesFormato,
+      formato: 'No reconozco ese formato. Escribí los números separados por "y", como "3 y −3".',
+      otraLetra: "Usá la misma letra que tiene la ecuación.",
+    },
+    mensajesEquivalente: {
+      faltaUna: (valor) =>
+        `¡Vas bien! ${valor} es solución, pero no es la única. ¿Qué otro número cumple?`,
+    },
+  },
+
+  // Del lenguaje coloquial al simbólico: "2x + 5" (vale "5 + 2x").
+  expresionLetras: {
+    ...tipoTexto,
+    evaluar: evaluarExpresionLetras,
+    placeholder: "Ej: 3x − 1",
+    ayudaFormato: 'Escribí la expresión con la letra x, como "3x − 1". Para multiplicar no hace falta el signo: 3x es 3 por x.',
+    textoCorrecto: (texto) => `¡Excelente! ${texto} es correcto.`,
+    mensajesError: {
+      ...mensajesFormato,
+      formato: 'No reconozco esa expresión. Escribila con números, la x y los signos + − · /, como "3x − 1".',
+      conIgual: "Acá no va el signo =: es una expresión, no una ecuación.",
+      otraLetra: "Usá la letra x para el número.",
+    },
+    mensajesEquivalente: {},
+  },
+
+  // Sistemas de dos ecuaciones: un casillero para cada letra. Las letras
+  // salen de "incognitas" (por defecto x e y).
+  sistema: {
+    entrada: "completar",
+    incluyeOperacion: true,
+    plantilla: (ejercicio) =>
+      (ejercicio.incognitas ?? ["x", "y"]).map((letra) => `${letra} = □`).join("   "),
+    etiquetas: (ejercicio) =>
+      (ejercicio.incognitas ?? ["x", "y"]).map((letra) => `Valor de ${letra}`),
+    valorInicial: (ejercicio) => (ejercicio.incognitas ?? ["x", "y"]).map(() => ""),
+    evaluar: (valores, ejercicio) => evaluarCasilleros(valores, ejercicio.respuesta),
+    mostrar: (valores, ejercicio) =>
+      (ejercicio.incognitas ?? ["x", "y"]).map((letra, i) => `${letra} = ${valores[i]}`).join(", "),
+    textoCorrecto: (texto) => `¡Excelente! ${texto}.`,
+    textoIncorrecto: (evaluacion) =>
+      evaluacion.casillerosMal?.length === 1 ? "Uno de los dos valores está bien: revisá el marcado en rojo." : "",
+    ayudaFormato: "Escribí el valor de cada letra. Si es negativo, con el menos adelante.",
+    mensajesError: {
+      vacio: "Completá los dos valores antes de comprobar.",
+      formato: "En cada casillero va un número entero, sin barras ni letras.",
+    },
+    mensajesEquivalente: {},
+  },
+
+  // Elegir entre opciones con botones (ejercicio.opciones).
+  elegir: {
+    entrada: "elegir",
+    valorInicial: "",
+    evaluar: evaluarOpcion,
+    mostrar: (opcion) => opcion,
+    textoCorrecto: (texto) => `¡Excelente! La respuesta es: ${texto.toLowerCase()}.`,
+    ayudaFormato: "Elegí una opción y tocá Comprobar.",
+    mensajesError: {
+      vacio: "Elegí una opción antes de comprobar.",
+    },
+    mensajesEquivalente: {},
+  },
+
+  // Dos pasos: primero escribir la ecuación (o las dos del sistema) del
+  // problema, después resolverla. "planteo" es la lista de ecuaciones y
+  // "tipoResultado" el tipo del paso 2 (solucion, variasSoluciones o sistema).
+  plantearEcuacion: {
+    pasos: (ejercicio) => {
+      const sistema = ejercicio.planteo.length > 1;
+      const letras = [...new Set(ejercicio.planteo.join(" ").match(/[a-z]/g))];
+      const ecuaciones = sistema
+        ? `${ejercicio.planteo[0]} y ${ejercicio.planteo[1]}`
+        : ejercicio.planteo[0];
+      const resultado = tiposRespuesta[ejercicio.tipoResultado ?? "solucion"];
+      return [
+        {
+          titulo: sistema ? "Paso 1: escribí las ecuaciones" : "Paso 1: escribí la ecuación",
+          entrada: "ecuaciones",
+          valorInicial: ejercicio.planteo.map(() => ""),
+          evaluar: (valores) => evaluarPlanteoEcuaciones(valores, ejercicio.planteo),
+          mostrar: () => "",
+          textoCorrecto: () =>
+            sistema ? "¡Bien planteado! Ahora resolvé el sistema." : "¡Bien planteado! Ahora resolvé la ecuación.",
+          textoIncorrecto: (evaluacion, valores) =>
+            valores.length > 1 && evaluacion.casillerosMal?.length === 1
+              ? "Una de las dos está bien: revisá la marcada en rojo."
+              : "",
+          textoAgotado: `Esta vez no salió, pero no pasa nada. ${sistema ? "Las ecuaciones son" : "La ecuación es"} ${ecuaciones}. Ahora resolvé${sistema ? " el sistema" : "la"}.`,
+          alAgotar: "continuar",
+          pistas: ejercicio.pistasPlanteo,
+          placeholder: sistema ? `Ej: ${letras[0]} + ${letras[1]} = 5` : `Ej: 2${letras[0]} + 1 = 9`,
+          ayudaFormato: sistema
+            ? `Escribí una ecuación en cada renglón, con las letras ${letras.join(" y ")}.`
+            : `Escribí la ecuación con la letra ${letras[0]}, como "2${letras[0]} + 1 = 9".`,
+          mensajesError: {
+            vacio: sistema ? "Escribí las dos ecuaciones antes de comprobar." : "Escribí la ecuación antes de comprobar.",
+            sinIgual: "Una ecuación tiene un signo = (uno solo) entre los dos miembros.",
+            formato: 'No reconozco esa ecuación. Usá números, letras y los signos + − · / ( ) =, como "2x + 1 = 9".',
+            otraLetra: `Usá ${letras.length > 1 ? `las letras ${letras.join(" y ")}` : "una sola letra"}.`,
+          },
+          mensajesEquivalente: {},
+        },
+        {
+          ...resultado,
+          titulo: sistema ? "Paso 2: resolvé el sistema" : "Paso 2: resolvé la ecuación",
+          ...(sistema ? { sistema: ejercicio.planteo } : { operacion: ejercicio.planteo[0] }),
+          pistas: ejercicio.pistas,
+        },
+      ];
+    },
+  },
 };
+
+// Si la respuesta es un error frecuente del ejercicio, su mensaje propio
+// reemplaza al genérico del tipo.
+function conErroresFrecuentes(paso, ejercicio) {
+  const errores = ejercicio.erroresFrecuentes;
+  if (!errores) return paso;
+  return {
+    ...paso,
+    textoIncorrecto: (evaluacion, valor) =>
+      errores[evaluacion.clave] ?? paso.textoIncorrecto?.(evaluacion, valor) ?? "",
+  };
+}
 
 // Los pasos de un ejercicio. Los tipos comunes tienen un solo paso.
 export function pasosDelEjercicio(ejercicio) {
   const tipo = tiposRespuesta[ejercicio.tipoRespuesta];
-  if (tipo.pasos) return tipo.pasos(ejercicio);
-  return [{ ...tipo, pistas: ejercicio.pistas }];
+  const pasos = tipo.pasos ? tipo.pasos(ejercicio) : [{ ...tipo, pistas: ejercicio.pistas }];
+  return pasos.map((paso) =>
+    conErroresFrecuentes(
+      typeof paso.ayudaFormato === "function"
+        ? { ...paso, ayudaFormato: paso.ayudaFormato(ejercicio) }
+        : paso,
+      ejercicio,
+    ),
+  );
 }
 
 export default tiposRespuesta;

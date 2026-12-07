@@ -6,6 +6,8 @@ import { pasosDelEjercicio } from "@/lib/tiposRespuesta";
 import { EVENTO_WHATSAPP } from "../BotonWhatsApp";
 import EntradaComparar from "./EntradaComparar";
 import EntradaCompletar from "./EntradaCompletar";
+import EntradaEcuaciones from "./EntradaEcuaciones";
+import EntradaElegir from "./EntradaElegir";
 import EntradaPintar from "./EntradaPintar";
 import EntradaPlanteo from "./EntradaPlanteo";
 import EntradaRecta from "./EntradaRecta";
@@ -15,6 +17,8 @@ import FiguraFraccion from "./FiguraFraccion";
 import PiMascota from "./PiMascota";
 import RectaNumerica from "./RectaNumerica";
 import ResultadoCTA from "./ResultadoCTA";
+import SabiasQue from "./SabiasQue";
+import Sistema from "./Sistema";
 
 const INTENTOS_POR_DEFECTO = 3;
 
@@ -45,6 +49,8 @@ const entradas = {
   planteo: EntradaPlanteo,
   comparar: EntradaComparar,
   recta: EntradaRecta,
+  elegir: EntradaElegir,
+  ecuaciones: EntradaEcuaciones,
 };
 
 function valorInicial(paso, ejercicio) {
@@ -189,6 +195,7 @@ export default function Ejercicio({ ejercicio, esUltimo = true, racha = 0, onTer
   const operacion = paso.incluyeOperacion ? null : (paso.operacion ?? ejercicio.operacion);
   const graficoFijo = ejercicio.grafico && !paso.incluyeGrafico;
   const rectaFija = ejercicio.recta && !paso.incluyeGrafico;
+  const sistema = paso.sistema ?? ejercicio.sistema;
   const pistasVistas = paso.pistas.slice(
     0,
     Math.min(state.intentosUsados, paso.pistas.length),
@@ -276,6 +283,8 @@ export default function Ejercicio({ ejercicio, esUltimo = true, racha = 0, onTer
         </p>
       )}
 
+      {ejercicio.sabiasQue && <SabiasQue {...ejercicio.sabiasQue} />}
+
       {pasos.length > 1 && (
         <h3 className="font-bold text-brand-dark text-lg mb-3">
           {paso.titulo}
@@ -283,9 +292,10 @@ export default function Ejercicio({ ejercicio, esUltimo = true, racha = 0, onTer
         </h3>
       )}
 
-      {(operacion || graficoFijo || rectaFija) && (
+      {(operacion || sistema || graficoFijo || rectaFija) && (
         <div className="py-6 px-2 sm:px-4 mb-6 rounded-xl bg-gray-50 border border-gray-100 space-y-6">
           {operacion && <Expresion texto={operacion} />}
+          {sistema && <Sistema ecuaciones={sistema} />}
           {graficoFijo && (
             <FiguraFraccion
               grafico={ejercicio.grafico}
@@ -357,7 +367,7 @@ export default function Ejercicio({ ejercicio, esUltimo = true, racha = 0, onTer
       )}
 
       {/* El cartel sale una sola vez, al terminar el último ejercicio del tema */}
-      {terminado && esUltimo && <ResultadoCTA acerto={state.estado === "acertado"} />}
+      {terminado && esUltimo && <ResultadoCTA acerto={state.estado === "acertado"} tema={ejercicio.tema} />}
     </article>
   );
 }

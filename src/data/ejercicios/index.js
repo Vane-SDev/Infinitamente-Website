@@ -5,6 +5,9 @@ import fracciones6Grado from "./primaria/6-grado/fracciones";
 import fracciones1Anio from "./secundaria/1-anio/fracciones";
 import fracciones2Anio from "./secundaria/2-anio/fracciones";
 import fracciones3Anio from "./secundaria/3-anio/fracciones";
+import ecuaciones1Anio from "./secundaria/1-anio/ecuaciones";
+import ecuaciones2Anio from "./secundaria/2-anio/ecuaciones";
+import ecuaciones3Anio from "./secundaria/3-anio/ecuaciones";
 
 // Para sumar un tema: crear el archivo en la carpeta del curso
 // (ej: primaria/4-grado/decimales.js) y agregarlo a la lista de ese curso acá.
@@ -13,9 +16,9 @@ const temasPorCurso = {
   "primaria/4-grado": [fracciones4Grado],
   "primaria/5-grado": [fracciones5Grado],
   "primaria/6-grado": [fracciones6Grado],
-  "secundaria/1-anio": [fracciones1Anio],
-  "secundaria/2-anio": [fracciones2Anio],
-  "secundaria/3-anio": [fracciones3Anio],
+  "secundaria/1-anio": [fracciones1Anio, ecuaciones1Anio],
+  "secundaria/2-anio": [fracciones2Anio, ecuaciones2Anio],
+  "secundaria/3-anio": [fracciones3Anio, ecuaciones3Anio],
 };
 
 export { niveles, nivelesDisponibles };

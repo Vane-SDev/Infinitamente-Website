@@ -6,9 +6,11 @@ import Expresion from "./Expresion";
 
 // La cuenta con casilleros para completar. Si hay más de un casillero, los
 // que están mal quedan marcados en rojo (sin mostrar el valor correcto).
+// En los sistemas la cuenta es la plantilla del tipo ("x = □   y = □").
 export default function EntradaCompletar({ tipo, ejercicio, valor, onCambiar, onComprobar, terminado, evaluacion }) {
   const ayudaId = useId();
-  const etiquetas = casillerosDe(ejercicio.operacion);
+  const texto = tipo.plantilla?.(ejercicio) ?? ejercicio.operacion;
+  const etiquetas = tipo.etiquetas?.(ejercicio) ?? casillerosDe(texto);
   const marcados = valor.length > 1 ? (evaluacion?.casillerosMal ?? []) : [];
 
   function cambiar(indice, nuevo) {
@@ -19,7 +21,7 @@ export default function EntradaCompletar({ tipo, ejercicio, valor, onCambiar, on
     <form onSubmit={onComprobar} noValidate aria-describedby={terminado ? undefined : ayudaId}>
       <div className="py-6 px-2 sm:px-4 mb-4 rounded-xl bg-gray-50 border border-gray-100">
         <Expresion
-          texto={ejercicio.operacion}
+          texto={texto}
           renderCasillero={(indice) => (
             <Casillero
               valor={valor[indice]}
