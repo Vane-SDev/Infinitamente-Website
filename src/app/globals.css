@@ -86,10 +86,10 @@ body {
   transition: transform 0.3s;
 }
 .pi-mascota .pi-ceja-izq {
-  transform-origin: 128px 60px;
+  transform-origin: 124px 52px;
 }
 .pi-mascota .pi-ceja-der {
-  transform-origin: 170px 60px;
+  transform-origin: 174px 52px;
 }
 .pi-mascota .pi-bola {
   opacity: 0;
