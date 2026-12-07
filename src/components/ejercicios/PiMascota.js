@@ -25,21 +25,33 @@ const CARAS = {
 };
 
 const BOCAS = {
-  feliz: <path d="M139 101 Q149 109 159 101" />,
-  grande: <path d="M137 99 Q149 116 161 99 Z" fill="#2a0f45" />,
-  sonrisa: <path d="M141 103 Q152 106 160 99" />,
-  recta: <path d="M142 103 L157 102" />,
-  o: <circle cx="149" cy="104" r="4" fill="#2a0f45" />,
-  onda: <path d="M139 104 q3 -4 6 0 t6 0 t6 0" />,
-  triste: <path d="M140 107 Q149 99 158 107" />,
+  feliz: <path d="M135 101 Q149 113 163 101" />,
+  grande: <path d="M135 99 Q149 119 163 99 Z" fill="#2a0f45" />,
+  sonrisa: <path d="M138 104 Q152 108 162 98" />,
+  recta: <path d="M139 104 L159 103" />,
+  o: <circle cx="149" cy="105" r="5" fill="#2a0f45" />,
+  onda: <path d="M135 105 q3.5 -5 7 0 t7 0 t7 0 t7 0" />,
+  triste: <path d="M137 109 Q149 99 161 109" />,
 };
+
+// Contorno oscuro de Pi y del infinito: así se lee bien hasta chiquita.
+const CONTORNO = "#37125C";
+
+// El cuerpo de Pi (barra de arriba y las dos patas curvas, como el logo).
+const CUERPO = (
+  <>
+    <path d="M40 92 C60 60 110 66 160 66 L250 62 C262 62 266 74 258 84 L248 96 C240 104 232 104 222 104 L78 104 C62 104 52 108 46 118 C38 112 34 102 40 92Z" />
+    <path d="M100 102 L126 102 C124 150 116 200 96 238 C90 250 72 250 70 238 C68 228 76 220 82 212 C96 180 100 140 100 102Z" />
+    <path d="M178 102 L204 102 C202 150 204 196 214 218 C220 232 238 230 244 220 C250 232 240 254 218 254 C190 254 180 226 178 190 C176 160 178 130 178 102Z" />
+  </>
+);
 
 // La cinta del infinito. Se dibuja dos veces: entera por detrás de Pi y solo
 // la mitad de abajo por delante, así parece que lo envuelve.
 function Infinito({ id, textoRef }) {
   return (
     <>
-      <path id={id} d={INFINITO} fill="none" stroke="#3d1466" strokeWidth="17" />
+      <path id={id} d={INFINITO} fill="none" stroke={CONTORNO} strokeWidth="19" />
       <path d={INFINITO} fill="none" stroke="#f4eaff" strokeWidth="14" />
       <text
         fontFamily="ui-monospace, 'Courier New', monospace"
@@ -58,8 +70,9 @@ function Infinito({ id, textoRef }) {
 
 // Pi, la mascota. Como Clippy, no tiene brazos: se expresa con los ojos, las
 // cejas y el cuerpo. Es decorativa: lo que le dice al alumno va en el texto
-// que la acompaña.
-export default function PiMascota({ estado = "pensando", className = "" }) {
+// que la acompaña. Con conInfinito={false} se dibuja sin el ∞ y con borde
+// blanco de sticker (para tamaños chicos, donde los decimales no se leen).
+export default function PiMascota({ estado = "pensando", className = "", conInfinito = true }) {
   const id = useId().replace(/:/g, "");
   const svgRef = useRef(null);
   const textos = useRef([]);
@@ -86,7 +99,7 @@ export default function PiMascota({ estado = "pensando", className = "" }) {
       const dy = e.clientY - (r.top + r.height * 0.28);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 160);
-      objetivo = { x: (dx / d) * k * 4, y: (dy / d) * k * 5 };
+      objetivo = { x: (dx / d) * k * 5, y: (dy / d) * k * 6 };
       ultimoPuntero = performance.now();
     }
 
@@ -156,23 +169,29 @@ export default function PiMascota({ estado = "pensando", className = "" }) {
         className={`pi-mascota pi-${estado} w-full h-full overflow-visible`}
       >
         <defs>
-          <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#e2b0ff" />
-            <stop offset=".55" stopColor="#9a4be0" />
-            <stop offset="1" stopColor="#5b1d99" />
+          <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="255">
+            <stop offset="0" stopColor="#c25be6" />
+            <stop offset=".45" stopColor="#A728D4" />
+            <stop offset="1" stopColor="#8a1fb3" />
+          </linearGradient>
+          <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#c25be6" />
+            <stop offset="1" stopColor="#8a1fb3" />
           </linearGradient>
           <clipPath id={`${id}adelante`}>
             <rect x="0" y="170" width="300" height="130" />
           </clipPath>
         </defs>
 
-        <Infinito id={`${id}a`} textoRef={(el) => (textos.current[0] = el)} />
+        <ellipse cx="150" cy="262" rx="80" ry="7" fill={CONTORNO} opacity=".12" />
+
+        {conInfinito && <Infinito id={`${id}a`} textoRef={(el) => (textos.current[0] = el)} />}
 
         {/* Al terminar el tema, Pi se hace bolita y corre por el infinito */}
         <g className="pi-bola">
           <g className="pi-bola-mov" style={{ offsetPath: `path("${INFINITO}")` }}>
             <g className="pi-bola-giro">
-              <circle r="20" fill={`url(#${id}g)`} stroke="#f4eaff" strokeWidth="2" />
+              <circle r="20" fill={`url(#${id}b)`} stroke={CONTORNO} strokeWidth="4" />
               <text y="8" textAnchor="middle" fontSize="24" fontWeight="700" fill="#fff" fontFamily="Georgia, serif">
                 π
               </text>
@@ -181,55 +200,65 @@ export default function PiMascota({ estado = "pensando", className = "" }) {
         </g>
 
         <g className="pi-cuerpo">
-          <g fill={`url(#${id}g)`}>
-            <path d="M40 92 C60 60 110 66 160 66 L250 62 C262 62 266 74 258 84 L248 96 C240 104 232 104 222 104 L78 104 C62 104 52 108 46 118 C38 112 34 102 40 92Z" />
-            <path d="M100 102 L126 102 C124 150 116 200 96 238 C90 250 72 250 70 238 C68 228 76 220 82 212 C96 180 100 140 100 102Z" />
-            <path d="M178 102 L204 102 C202 150 204 196 214 218 C220 232 238 230 244 220 C250 232 240 254 218 254 C190 254 180 226 178 190 C176 160 178 130 178 102Z" />
+          {/* Sin el ∞ (tamaño sticker) lleva borde blanco para no perderse en fondos oscuros */}
+          {!conInfinito && (
+            <g fill="#fff" stroke="#fff" strokeWidth="38" strokeLinejoin="round">
+              {CUERPO}
+            </g>
+          )}
+          {/* Primero el contorno y encima el relleno, que engorda un poco el cuerpo */}
+          <g fill={CONTORNO} stroke={CONTORNO} strokeWidth="22" strokeLinejoin="round">
+            {CUERPO}
           </g>
-          <path d="M70 80 C100 72 140 74 180 72" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".5" />
+          <g fill={`url(#${id}g)`} stroke={`url(#${id}g)`} strokeWidth="12" strokeLinejoin="round">
+            {CUERPO}
+          </g>
+          <path d="M70 76 C100 68 140 70 180 68" stroke="#fff" strokeWidth="7" strokeLinecap="round" fill="none" opacity=".45" />
 
           {/* ojos: lo blanco queda quieto y las pupilas se mueven adentro */}
           <g className="pi-ojo pi-ojo-izq">
-            <ellipse cx="128" cy="84" rx="9" ry="11" fill="#fff" />
+            <ellipse cx="124" cy="80" rx="12.5" ry="15" fill="#fff" stroke="#2a0f45" strokeWidth="2.5" />
             <g className="pi-mira">
-              <circle cx="128" cy="85" r="5" fill="#2a0f45" />
-              <circle cx="130" cy="83" r="1.6" fill="#fff" />
+              <circle cx="124" cy="81" r="6.8" fill="#2a0f45" />
+              <circle cx="126.5" cy="78.5" r="2.2" fill="#fff" />
             </g>
           </g>
           <g className="pi-ojo pi-ojo-der">
-            <ellipse cx="170" cy="84" rx="9" ry="11" fill="#fff" />
+            <ellipse cx="174" cy="80" rx="12.5" ry="15" fill="#fff" stroke="#2a0f45" strokeWidth="2.5" />
             <g className="pi-mira">
-              <circle cx="170" cy="85" r="5" fill="#2a0f45" />
-              <circle cx="172" cy="83" r="1.6" fill="#fff" />
+              <circle cx="174" cy="81" r="6.8" fill="#2a0f45" />
+              <circle cx="176.5" cy="78.5" r="2.2" fill="#fff" />
             </g>
           </g>
-          <path className="pi-ceja pi-ceja-izq" d="M114 62 Q128 56 142 62" stroke="#2a0f45" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path className="pi-ceja pi-ceja-der" d="M156 62 Q170 56 184 62" stroke="#2a0f45" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path className="pi-ceja pi-ceja-izq" d="M110 54 Q124 46 138 54" stroke="#2a0f45" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          <path className="pi-ceja pi-ceja-der" d="M160 54 Q174 46 188 54" stroke="#2a0f45" strokeWidth="4.5" fill="none" strokeLinecap="round" />
 
-          <g stroke="#2a0f45" strokeWidth="3" fill="none" strokeLinecap="round">
+          <g stroke="#2a0f45" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round">
             {BOCAS[cara.boca]}
           </g>
 
           {cara.extra === "cachetes" && (
             <>
-              <circle cx="110" cy="100" r="5" fill="#ff8fd1" opacity=".7" />
-              <circle cx="188" cy="100" r="5" fill="#ff8fd1" opacity=".7" />
+              <circle cx="100" cy="98" r="7" fill="#ff8fd1" opacity=".75" />
+              <circle cx="198" cy="98" r="7" fill="#ff8fd1" opacity=".75" />
             </>
           )}
           {cara.extra === "gota" && (
-            <path d="M202 56 C198 64 196 68 200 72 C204 74 208 70 206 64Z" fill="#9fe3ff" />
+            <path d="M210 44 C205 54 203 59 208 64 C213 67 218 62 215 54Z" fill="#9fe3ff" stroke="#2a0f45" strokeWidth="2" />
           )}
           {cara.extra === "alerta" && (
-            <text x="214" y="52" fontSize="30" fontWeight="700" fill="#f59e0b">!</text>
+            <text x="216" y="46" fontSize="32" fontWeight="800" fill="#f59e0b" stroke="#2a0f45" strokeWidth="1.5">!</text>
           )}
         </g>
 
-        <g clipPath={`url(#${id}adelante)`}>
-          <Infinito id={`${id}b`} textoRef={(el) => (textos.current[1] = el)} />
-        </g>
+        {conInfinito && (
+          <g clipPath={`url(#${id}adelante)`}>
+            <Infinito id={`${id}d`} textoRef={(el) => (textos.current[1] = el)} />
+          </g>
+        )}
 
         {cara.extra === "pregunta" && (
-          <text className="pi-flota" x="212" y="44" fontSize="34" fontWeight="700" fill="#f59e0b">?</text>
+          <text className="pi-flota" x="214" y="40" fontSize="36" fontWeight="800" fill="#f59e0b" stroke="#2a0f45" strokeWidth="1.5">?</text>
         )}
         {cara.extra === "puntos" && (
           <g className="pi-puntos" fill="#A728D4">
