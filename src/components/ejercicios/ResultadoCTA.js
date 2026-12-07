@@ -19,7 +19,7 @@ const TEMAS = {
   },
 };
 
-const CLASE = { texto: "Reservar clase de prueba gratis", href: "/#reserva" };
+const CLASE = { texto: "Reservar clase de prueba", href: "/#reserva" };
 const MAS_EJERCICIOS = { texto: "Ver más ejercicios", href: "/ejercicios" };
 
 const estiloPrincipal =

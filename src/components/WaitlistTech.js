@@ -32,8 +32,8 @@ export default function WaitlistTech() {
         </p>
 
         <p className="text-gray-400 text-md mb-10 max-w-xl mx-auto">
-          Este programa intensivo está diseñado para que superés los exámenes de
-          ingreso a la universidad y construyas la estructura mental necesaria
+          Este programa intensivo está diseñado para que llegues preparado a los
+          exámenes de ingreso a la universidad y construyas la estructura mental necesaria
           para dominar cualquier lenguaje.
         </p>
 

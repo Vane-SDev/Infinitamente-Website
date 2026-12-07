@@ -30,7 +30,7 @@ export default function Reserva() {
           <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-5">
             Reservá tu{" "}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-brand-light to-brand-primary">
-              Clase de Prueba
+              clase de prueba
             </span>
           </h2>
           <p className="text-brand-light/80 text-lg max-w-2xl mx-auto leading-relaxed">

@@ -1,5 +1,6 @@
 import Servicios from "../components/Servicios";
-import Resenas from "../components/Resenas"; 
+import Resenas from "../components/Resenas";
+import SobreMi from "../components/SobreMi";
 import Reserva from "../components/Reserva";
 import Faq from "../components/Faq";
 import Footer from "../components/Footer";
@@ -18,21 +19,21 @@ export default function Home() {
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-200px bg-linear-to-t from-brand-primary/5 to-transparent -z-20 pointer-events-none" />
 
           <div className="max-w-4xl text-center space-y-8 z-10 relative">
-            <div className="inline-block py-1 px-4 rounded-full bg-white/5 border border-brand-light/20 text-brand-light text-sm font-semibold tracking-widest uppercase mb-2 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
-              Clases Online • Matemática, Física y Lógica
+            <div className="inline-block py-1 px-4 rounded-full bg-white/5 border border-brand-light/20 text-white text-sm font-bold tracking-widest uppercase mb-2 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+              Infinitamente{" "}
+              <span className="text-brand-light">Matemático</span>
             </div>
 
-            <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-white drop-shadow-md">
-              Infinitamente <br className="sm:hidden" />
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow-md leading-tight">
+              Clases online de matemática para que por fin{" "}
               <span className="text-transparent bg-clip-text bg-linear-to-r from-brand-light to-brand-primary">
-                Matemático
+                le encuentres la vuelta
               </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-brand-light leading-relaxed max-w-2xl mx-auto font-medium">
-              Dejá de frustrarte con guías interminables. Te enseño a razonar
-              los ejercicios paso a paso, con pizarra virtual y estrategias
-              directas para que apruebes entendiendo.
+              Primaria, secundaria e ingreso. Desde cualquier país de habla
+              hispana.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
@@ -51,6 +52,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <SobreMi />
 
         <div id="servicios">
           <Servicios />

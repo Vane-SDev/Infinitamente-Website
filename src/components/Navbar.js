@@ -96,7 +96,7 @@ export default function Navbar() {
               href="/programacion"
               className="flex items-center gap-2 hover:text-white transition-colors"
             >
-              Programación
+              Programación{" "}
               <span className="bg-brand-primary/20 text-brand-primary text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider border border-brand-primary/30">
                 Nuevo
               </span>
@@ -144,18 +144,18 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              href="/#calendario"
+              href="/recursos"
               className="hover:text-white transition-colors"
             >
-              Reservar
+              Apuntes gratis
             </Link>
           </li>
           <li>
             <Link
-              href="/recursos"
-              className="bg-brand-primary/20 hover:bg-brand-primary text-white px-4 py-2 rounded-lg transition-colors border border-brand-primary/50"
+              href="/#calendario"
+              className="bg-brand-primary hover:bg-purple-600 text-white font-bold px-4 py-2 rounded-lg transition-colors shadow-[0_0_15px_rgba(168,85,247,0.3)]"
             >
-              Apuntes Gratis
+              Reservar clase de prueba
             </Link>
           </li>
         </ul>
@@ -185,8 +185,8 @@ export default function Navbar() {
               onClick={cerrarMenu}
               className="flex items-center justify-center gap-2 text-brand-light hover:text-white py-2"
             >
-              Programación
-              <span className="bg-brand-primary text-white text-[10px] px-2 py-0.5 rounded-md uppercase tracking-wide">
+              Programación{" "}
+              <span className="bg-brand-primary/20 text-brand-light border border-brand-primary/40 rounded-full text-[10px] px-2 py-0.5 uppercase tracking-wider">
                 Nuevo
               </span>
             </Link>
@@ -214,20 +214,20 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              href="/#calendario"
+              href="/recursos"
               onClick={cerrarMenu}
               className="block text-brand-light hover:text-white py-2"
             >
-              Reservar Clase
+              Apuntes gratis
             </Link>
           </li>
           <li className="pt-2 border-t border-brand-primary/20 mt-2">
             <Link
-              href="/recursos"
+              href="/#calendario"
               onClick={cerrarMenu}
-              className="inline-block w-full bg-brand-primary/20 hover:bg-brand-primary text-white px-4 py-3 rounded-lg transition-colors border border-brand-primary/50"
+              className="inline-block w-full bg-brand-primary hover:bg-purple-600 text-white font-bold px-4 py-3 rounded-lg transition-colors"
             >
-              Apuntes Gratis
+              Reservar clase de prueba
             </Link>
           </li>
         </ul>

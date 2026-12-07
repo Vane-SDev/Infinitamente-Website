@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const contenedorVariantes = {
@@ -23,52 +24,62 @@ const tarjetaVariantes = {
 export default function Servicios() {
   const [expandido, setExpandido] = useState(null);
 
+  // La primera tarjeta (secundaria) es la destacada: es el público principal.
   const servicios = [
     {
-      titulo: "Apoyo Escolar Integral",
-      desc: "Transformo la frustración en confianza. Construyo una base matemática sólida para que mis estudiantes desde los 7 años dejen tenerle miedo a la materia y avancen sin problema.",
+      titulo: "Matemática en secundaria",
+      etiqueta: "De 1° a 6° año",
+      desc: "Retomamos desde lo que no quedó claro, trabajamos con los ejercicios y las pruebas del colegio y vamos tema por tema, con tiempo. Para que entiendas lo que hacés, no solo lo memorices, y llegues tranquilo a cada evaluación.",
       temario: [
-        "Operaciones básicas y fracciones",
-        "Ecuaciones de primer grado",
+        "Números enteros, racionales y fracciones",
+        "Ecuaciones e inecuaciones",
+        "Funciones (lineal, cuadrática) y sus gráficos",
+        "Polinomios y factorización",
+        "Geometría y trigonometría",
+        "Preparación de pruebas, integradoras y previas",
+      ],
+    },
+    {
+      titulo: "Apoyo escolar en primaria",
+      desc: "Desde los 7 años. Construimos una base matemática sólida para que le pierdan el miedo a la materia y avancen con confianza.",
+      temario: [
+        "Operaciones básicas",
+        "Fracciones y números decimales",
         "Geometría fundamental",
-        "Resolución de problemas lógicos",
+        "Resolución de problemas",
       ],
-      ctaTexto: "Empezar apoyo escolar",
     },
     {
-      titulo: "Física (Secundaria)",
-      desc: "Hay que dejar de memorizar fórmulas sin sentido. Te enseño a interpretar los enunciados, plantear las ecuaciones correctas y entender el fenómeno físico detrás de los números.",
-      temario: [
-        "Cinemática (MRU, MRUV, Caída libre)",
-        "Dinámica y Leyes de Newton",
-        "Trabajo, Potencia y Energía",
-        "Estática y diagramas de cuerpo libre",
-      ],
-      ctaTexto: "Entender la física",
-    },
-    {
-      titulo: "Ingreso a la Universidad",
-      desc: "No dejés tu ingreso al azar. Nivelación intensiva, resolución de exámenes reales y estrategias exactas para que superemos las pruebas de acceso sin sorpresas.",
+      titulo: "Ingreso a la universidad",
+      desc: "No dejés tu ingreso al azar. Nivelación intensiva y resolución de exámenes reales, para que llegues al examen sabiendo qué te van a tomar y cómo resolverlo.",
       temario: [
         "Álgebra y polinomios",
         "Funciones (lineal, cuadrática, exponencial, etc.)",
         "Trigonometría analítica",
         "Física orientada al ingreso",
       ],
-      ctaTexto: "Asegurar mi ingreso",
     },
     {
-      titulo: "Apoyo Universitario",
-      desc: "¿Te trabaste con una guía o un tema del programa? Clases 100% prácticas. Traé tus ejercicios o modelos de evaluación y los resolvemos paso a paso hasta que domines el tema.",
+      titulo: "Física en secundaria",
+      desc: "Hay que dejar de memorizar fórmulas sin sentido. Te enseño a interpretar los enunciados, plantear las ecuaciones correctas y entender el fenómeno físico detrás de los números.",
       temario: [
-        "Análisis Matemático (Límites, Derivadas, Integrales)",
-        "Álgebra Lineal (Matrices, Vectores)",
-        "Probabilidad y Estadística",
-        "Preparación de trabajos prácticos",
-        "Matemática para carreras de software (Lógica, Algoritmos, Complejidad)",
-        "Matemática Avanzada (Ecuaciones Diferenciales, Series, etc.)",
+        "Cinemática (MRU, MRUV, caída libre)",
+        "Dinámica y leyes de Newton",
+        "Trabajo, potencia y energía",
+        "Estática y diagramas de cuerpo libre",
       ],
-      ctaTexto: "Destrabar ejercicios",
+    },
+    {
+      titulo: "Apoyo universitario",
+      desc: "¿Te trabaste con una guía o un tema del programa? Clases 100% prácticas. Traé tus ejercicios o modelos de evaluación y los resolvemos paso a paso hasta que el tema te cierre.",
+      temario: [
+        "Análisis matemático (límites, derivadas, integrales)",
+        "Álgebra lineal (matrices, vectores)",
+        "Probabilidad y estadística",
+        "Preparación de trabajos prácticos",
+        "Matemática para carreras de software (lógica, algoritmos, complejidad)",
+        "Matemática avanzada (ecuaciones diferenciales, series, etc.)",
+      ],
     },
   ];
 
@@ -81,8 +92,8 @@ export default function Servicios() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-extrabold mb-4 text-white drop-shadow-sm">
-            El mapa exacto para{" "}
-            <span className="text-brand-primary">aprobar</span>
+            El mapa para llegar{" "}
+            <span className="text-brand-primary">preparado al examen</span>
           </h2>
           <p className="text-brand-light text-lg max-w-2xl mx-auto">
             Elegí tu materia y etapa educativa para descubrir cómo vamos a
@@ -100,6 +111,7 @@ export default function Servicios() {
         >
           {servicios.map((servicio, index) => {
             const estaSeleccionada = expandido === index;
+            const destacada = index === 0;
 
             return (
               <motion.div
@@ -107,26 +119,39 @@ export default function Servicios() {
                 variants={tarjetaVariantes}
                 layout
                 className={`border rounded-2xl p-8 shadow-lg flex flex-col justify-between transition-all duration-300 ${
+                  destacada ? "md:col-span-2 ring-1 ring-brand-primary/40 shadow-[0_0_40px_rgba(167,40,212,0.2)]" : ""
+                } ${
                   estaSeleccionada
                     ? "bg-brand-primary/10 border-brand-primary"
                     : "bg-gray-900 border-gray-800 hover:border-brand-primary/50"
                 }`}
               >
                 <div>
-                  <h3 className="text-2xl font-bold mb-4 text-white">
+                  {servicio.etiqueta && (
+                    <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-wider text-brand-light bg-brand-primary/20 border border-brand-primary/40 rounded-full px-3 py-1">
+                      {servicio.etiqueta}
+                    </span>
+                  )}
+                  <h3
+                    className={`font-bold mb-4 text-white ${destacada ? "text-3xl" : "text-2xl"}`}
+                  >
                     {servicio.titulo}
                   </h3>
-                  <p className="text-gray-300 leading-relaxed mb-8 text-sm">
+                  <p
+                    className={`text-gray-300 leading-relaxed mb-8 ${destacada ? "text-base max-w-3xl" : "text-sm"}`}
+                  >
                     {servicio.desc}
                   </p>
                 </div>
 
-                <div className="mt-auto flex flex-col gap-4">
+                <div
+                  className={`mt-auto flex flex-col gap-4 ${destacada ? "sm:flex-row sm:items-center" : ""}`}
+                >
                   <a
                     href="#reserva"
-                    className="w-full text-center bg-brand-primary hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition-colors shadow-md"
+                    className={`text-center bg-brand-primary hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition-colors shadow-md ${destacada ? "w-full sm:w-auto sm:px-8" : "w-full"}`}
                   >
-                    {servicio.ctaTexto}
+                    Reservar clase de prueba
                   </a>
 
                   <button
@@ -169,6 +194,16 @@ export default function Servicios() {
             );
           })}
         </motion.div>
+
+        <p className="text-center text-brand-light mt-12">
+          ¿Estudiás una carrera de sistemas o informática?{" "}
+          <Link
+            href="/programacion"
+            className="text-white font-semibold underline decoration-brand-primary underline-offset-4 hover:text-brand-light transition-colors"
+          >
+            Mirá las clases de programación y lógica
+          </Link>
+        </p>
       </div>
     </section>
   );
