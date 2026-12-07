@@ -20,6 +20,9 @@ const TarjetaResena = ({ opinion }) => {
         <div className="flex text-yellow-500 text-sm md:text-base">
           {"★".repeat(opinion.estrellas)}
         </div>
+        <span className="text-gray-500 text-[10px] uppercase tracking-wider">
+          Reseña de Google
+        </span>
       </div>
 
       {/* Texto de la reseña */}
@@ -104,6 +107,7 @@ export default function Resenas() {
           <div className="flex items-center justify-center gap-2 mb-4 bg-gray-900/50 py-1.5 px-4 rounded-full border border-gray-800">
             <span className="text-lg font-bold text-white">5.0</span>
             <div className="flex text-yellow-500 text-base">★★★★★</div>
+            <span className="text-gray-400 text-sm">en Google</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
             Lo que dicen <span className="text-brand-primary">mis alumnos</span>

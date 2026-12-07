@@ -7,7 +7,7 @@ const CTA = {
     href: "/recursos/fracciones",
   },
   clase: {
-    texto: "Reservar clase de prueba gratis",
+    texto: "Reservar clase de prueba",
     href: "/#reserva",
   },
 };

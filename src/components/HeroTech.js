@@ -28,7 +28,7 @@ export default function HeroTech() {
           Si te frustran las materias exactas de los primeros años o sentís que
           te falta base para entender cómo resolver un algoritmo, el problema no
           es tu capacidad. Te enseño a estructurar tu pensamiento para que
-          apruebes entendiendo.
+          avances entendiendo.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
@@ -36,7 +36,7 @@ export default function HeroTech() {
             href="/#reserva"
             className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] transform hover:-translate-y-1"
           >
-            Agendar una clase de prueba
+            Reservar clase de prueba
           </Link>
           <a
             href="#temario-tech"
