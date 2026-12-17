@@ -6,7 +6,7 @@ const ecuaciones = {
   slug: "ecuaciones",
   nombre: "Ecuaciones",
   descripcion:
-    "Enteros y fracciones, x en los dos miembros, distributiva, denominadores, casos especiales y problemas.",
+    "Enteros y fracciones, x en los dos miembros, distributiva, denominadores, casos especiales, inecuaciones y problemas.",
   ejercicios: [
     {
       id: "ecuaciones-2-anio-coeficiente-negativo",
@@ -206,6 +206,28 @@ const ecuaciones = {
       respuesta: ["4"],
       pistas: ["Reemplazá la x por 5 en los dos miembros.", "20 − □ = 16."],
       resolucion: ["4 · 5 − □ = 2 · 5 + 6 → 20 − □ = 16", "□ = 4"],
+    },
+    {
+      id: "ecuaciones-2-anio-inecuacion",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "Resolvé la inecuación: ¿qué valores puede tomar x? Escribí la solución como \"x < 7\".",
+      operacion: "3x − 4 < 11",
+      tipoRespuesta: "desigualdad",
+      respuesta: "x < 5",
+      erroresFrecuentes: {
+        "x ≤ 5": "Casi: el 5 no cumple, porque 3 · 5 − 4 = 11 y 11 no es menor que 11. Revisá el signo.",
+        "x > 5": "Revisá el signo: probá con un número grande, como x = 10. ¿Cumple 3 · 10 − 4 < 11?",
+      },
+      pistas: [
+        "Se resuelve como una ecuación, pero con el signo < en lugar del =.",
+        "Sumá 4 en los dos miembros: 3x < 15. Después dividí los dos por 3.",
+      ],
+      resolucion: [
+        "3x − 4 + 4 < 11 + 4 → 3x < 15",
+        "Dividimos los dos miembros por 3: x < 5",
+        "Cualquier número menor que 5 cumple: por ejemplo, con x = 4, 3 · 4 − 4 = 8 < 11. ✓",
+      ],
     },
     {
       id: "ecuaciones-2-anio-problema-mitad-tercera",

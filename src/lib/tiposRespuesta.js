@@ -12,6 +12,7 @@ import {
   sonEquivalentes,
 } from "./fracciones";
 import {
+  evaluarDesigualdad,
   evaluarExpresionLetras,
   evaluarOpcion,
   evaluarPlanteoEcuaciones,
@@ -279,6 +280,25 @@ const tiposRespuesta = {
       faltaUna: (valor) =>
         `¡Vas bien! ${valor} es solución, pero no es la única. ¿Qué otro número cumple?`,
     },
+  },
+
+  // Inecuaciones: "x < 5", "x ≤ −3" (con <= y >= para ≤ y ≥). También
+  // vale escrita al revés: "5 > x".
+  desigualdad: {
+    ...tipoTexto,
+    mostrar: (valor) => valor.trim().replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/-/g, "−"),
+    evaluar: evaluarDesigualdad,
+    placeholder: "Ej: x < 5",
+    ayudaFormato: (ejercicio) =>
+      `Escribí la letra, el signo y el número, como "${letraDe(ejercicio)} < 5". Para ≤ escribí <=, y para ≥ escribí >=.`,
+    textoCorrecto: (texto) => `¡Excelente! La solución es ${texto}: todos esos números cumplen.`,
+    mensajesError: {
+      ...mensajesFormato,
+      formato: 'No reconozco ese formato. Escribí la letra, el signo y el número, como "x < 5" o "x >= −3".',
+      conIgual: "La solución de una inecuación no es un solo número: usá un signo de desigualdad (<, >, <= o >=).",
+      otraLetra: "Usá la misma letra que tiene la inecuación.",
+    },
+    mensajesEquivalente: { sinSimplificar },
   },
 
   // Del lenguaje coloquial al simbólico: "2x + 5" (vale "5 + 2x").

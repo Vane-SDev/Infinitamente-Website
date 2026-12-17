@@ -9,14 +9,14 @@
 // { tipo: "negativo", valor }          el menos pegado: −2/3, −(1/2)², −1 3/8
 // { tipo: "operador", valor }          + − × ÷ = < > y cualquier otra palabra
 // { tipo: "grupo", delimitador, hijos } entre ( ), [ ] o { }
-// { tipo: "potencia", base, exponente } exponente es un nodo numero: "2", "-3", "□"
+// { tipo: "potencia", base, exponente } exponente es un nodo numero: "2", "-3", "□", "x"
 // { tipo: "raiz", indice, radicando }  indice 2 (√), 3 (∛) o 4 (∜)
 // { tipo: "termino", coef, valor }     número pegado a una letra o paréntesis: 3x, 0,5x, 2(x + 3)
 //
 // Con letras, la barra arma una fracción con lo que tenga a cada lado:
 // "x/6", "(x + 1)/4" (el paréntesis del numerador no se dibuja).
 //
-// Exponentes: se escriben con superíndices (², ³, ⁰, ⁻²) o con ^ (^4, ^-2, ^□).
+// Exponentes: se escriben con superíndices (², ³, ⁰, ⁻²) o con ^ (^4, ^-2, ^□, ^x).
 // El menos va pegado al número cuando es el signo (−2/3) y con espacios cuando
 // es la resta (1/2 − 1/3).
 
@@ -29,7 +29,7 @@ const SIMBOLOS = "()\\[\\]{}√∛∜";
 const TOKENS = new RegExp(
   `(\\d+)\\s+(${N})\\/(${N})|(${N})\\/(${N})|(\\d+(?:,\\d+)?|□)(?=[a-z(])|(\\d+,\\d+…?)|(\\d+|□)` +
     `|([-−])(?=[\\d□(\\[{√∛∜a-z])` +
-    `|(\\^-?(?:\\d+|□)|[${SUPERINDICES}]+)` +
+    `|(\\^-?(?:\\d+|□|[a-z])|[${SUPERINDICES}]+)` +
     `|(\\/)|([${SIMBOLOS}])|([^\\s${SIMBOLOS}^${SUPERINDICES}/]+)`,
   "g",
 );
@@ -165,6 +165,8 @@ const PALABRAS = {
   "=": "es igual a",
   "<": "es menor que",
   ">": "es mayor que",
+  "≤": "es menor o igual que",
+  "≥": "es mayor o igual que",
   ")": "cierra paréntesis",
   "□": "casillero",
 };
