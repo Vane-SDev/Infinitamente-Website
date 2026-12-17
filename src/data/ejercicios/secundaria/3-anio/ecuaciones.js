@@ -1,6 +1,8 @@
 // Ecuaciones de 3° año. Método de Vane: equilibrar la ecuación (la misma
 // operación en los dos miembros). Nunca "pasa restando".
+const CONTEXTO = "¿Cuánto vale x? Podés escribir fracciones como 3/4 y negativos con el menos adelante.";
 const CONTEXTO_DOS = 'Encontrá todas las soluciones. Escribilas separadas por "y", como "3 y −3".';
+const CONTEXTO_SISTEMA = "Resolvé el sistema: ¿cuánto valen x e y?";
 
 const ecuaciones = {
   slug: "ecuaciones",
@@ -8,6 +10,27 @@ const ecuaciones = {
   descripcion:
     "Denominadores, ecuaciones con potencias y raíces, sistemas de dos ecuaciones y problemas.",
   ejercicios: [
+    {
+      id: "ecuaciones-3-anio-denominadores",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO,
+      operacion: "(2x − 1)/3 − (x + 2)/4 = 1",
+      tipoRespuesta: "solucion",
+      respuesta: "22/5",
+      erroresFrecuentes: {
+        "2": "Revisá el −3 · (+2): menos por más da menos.",
+      },
+      pistas: [
+        "Multiplicá los dos miembros por el mcm de 3 y 4, que es 12, para sacar los denominadores. Ojo: el 1 también se multiplica.",
+        "4(2x − 1) − 3(x + 2) = 12. Ojo con el −3: multiplica a los dos términos del paréntesis.",
+      ],
+      resolucion: [
+        "4(2x − 1) − 3(x + 2) = 12",
+        "8x − 4 − 3x − 6 = 12 → 5x − 10 = 12",
+        "Sumamos 10 y dividimos por 5 en los dos miembros: x = 22/5",
+      ],
+    },
     {
       id: "ecuaciones-3-anio-cuadrado",
       nivel: "secundaria",
@@ -21,6 +44,24 @@ const ecuaciones = {
         "7 · 7 = 49, pero también (−7) · (−7) = 49.",
       ],
       resolucion: ["x = √49 o x = −√49", "x = 7 o x = −7"],
+    },
+    {
+      id: "ecuaciones-3-anio-cuadrado-despejar",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO_DOS,
+      operacion: "2x² − 50 = 0",
+      tipoRespuesta: "variasSoluciones",
+      respuesta: ["5", "-5"],
+      pistas: [
+        "Dejá x² sola como si fuera una x común: sumá 50 en los dos miembros y después dividí los dos por 2.",
+        "2x² = 50 → x² = 25.",
+      ],
+      resolucion: [
+        "2x² − 50 + 50 = 0 + 50 → 2x² = 50",
+        "2x² ÷ 2 = 50 ÷ 2 → x² = 25",
+        "x = 5 o x = −5",
+      ],
     },
     {
       id: "ecuaciones-3-anio-parentesis-cuadrado",
@@ -43,10 +84,99 @@ const ecuaciones = {
       ],
     },
     {
+      id: "ecuaciones-3-anio-cubo",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO,
+      operacion: "x³ + 3 = −5",
+      tipoRespuesta: "solucion",
+      respuesta: "-2",
+      pistas: [
+        "Primero restá 3 en los dos miembros.",
+        "x³ = −8. Ahora sacá raíz cúbica en los dos miembros. El exponente es impar: hay una sola solución y conserva el signo.",
+      ],
+      resolucion: [
+        "x³ + 3 − 3 = −5 − 3 → x³ = −8",
+        "x = ∛(−8) = −2",
+        "Verificamos: (−2)³ + 3 = −8 + 3 = −5. ✓",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-raiz",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO,
+      operacion: "√x + 2 = 7",
+      tipoRespuesta: "solucion",
+      respuesta: "25",
+      pistas: [
+        "Primero dejá la raíz sola: restá 2 en los dos miembros.",
+        "√x = 5. Para deshacer la raíz, elevá los dos miembros al cuadrado: (√x)² = 5².",
+      ],
+      resolucion: [
+        "√x + 2 − 2 = 7 − 2 → √x = 5",
+        "(√x)² = 5² → x = 25",
+        "Verificamos: √25 + 2 = 5 + 2 = 7. ✓",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-raiz-de-suma",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO,
+      operacion: "√(x + 3) = 4",
+      tipoRespuesta: "solucion",
+      respuesta: "13",
+      pistas: [
+        "Elevá los dos miembros al cuadrado para deshacer la raíz: x + 3 = 4².",
+        "x + 3 = 16. Ahora restá 3 en los dos miembros.",
+      ],
+      resolucion: [
+        "x + 3 = 4² = 16",
+        "x + 3 − 3 = 16 − 3 → x = 13",
+        "Verificamos: √(13 + 3) = √16 = 4. ✓",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-cuadrado-fraccion",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO_DOS,
+      operacion: "(x/2)² = 9/16",
+      tipoRespuesta: "variasSoluciones",
+      respuesta: ["3/2", "-3/2"],
+      pistas: [
+        "Sacá raíz cuadrada en los dos miembros, y acordate de los dos signos.",
+        "x/2 = 3/4 o x/2 = −3/4.",
+      ],
+      resolucion: [
+        "x/2 = 3/4 o x/2 = −3/4",
+        "Multiplicamos los dos miembros por 2: x = 3/2 o x = −3/2",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-sistema-suma",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO_SISTEMA,
+      sistema: ["x + y = 10", "x − y = 4"],
+      tipoRespuesta: "sistema",
+      respuesta: ["7", "3"],
+      pistas: [
+        "Sumá las dos ecuaciones miembro a miembro (lo de la izquierda con lo de la izquierda y lo de la derecha con lo de la derecha): la y se va.",
+        "Sumando: 2x = 14.",
+      ],
+      resolucion: [
+        "(x + y) + (x − y) = 10 + 4 → 2x = 14 → x = 7",
+        "Reemplazando: 7 + y = 10 → y = 3",
+        "Verificamos: 7 + 3 = 10 y 7 − 3 = 4. ✓",
+      ],
+    },
+    {
       id: "ecuaciones-3-anio-sistema-sustitucion",
       nivel: "secundaria",
       tema: "Ecuaciones",
-      contexto: "Resolvé el sistema: ¿cuánto valen x e y?",
+      contexto: CONTEXTO_SISTEMA,
       sistema: ["y = 2x − 1", "3x + y = 14"],
       tipoRespuesta: "sistema",
       respuesta: ["3", "5"],
@@ -61,11 +191,62 @@ const ecuaciones = {
       ],
     },
     {
+      id: "ecuaciones-3-anio-sistema-dejar-sola",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO_SISTEMA,
+      sistema: ["2x + 3y = 12", "x − y = 1"],
+      tipoRespuesta: "sistema",
+      respuesta: ["3", "2"],
+      pistas: [
+        "Dejá la x sola en la segunda ecuación, que es la más simple: sumá y en los dos miembros.",
+        "x = y + 1. Reemplazá: 2(y + 1) + 3y = 12.",
+      ],
+      resolucion: [
+        "x = y + 1",
+        "2(y + 1) + 3y = 12 → 5y + 2 = 12 → y = 2",
+        "x = 2 + 1 = 3. Verificamos: 2 · 3 + 3 · 2 = 12 y 3 − 2 = 1. ✓",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-sistema-infinitas",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "¿Cuántas soluciones tiene este sistema?",
+      sistema: ["x + y = 3", "2x + 2y = 6"],
+      tipoRespuesta: "elegir",
+      opciones: ["Una solución", "Ninguna", "Infinitas"],
+      respuesta: "Infinitas",
+      pistas: [
+        "Compará las dos ecuaciones. ¿Qué pasa si dividís los dos miembros de la segunda por 2?",
+        "Queda x + y = 3: es la misma ecuación dos veces.",
+      ],
+      resolucion: [
+        "2x + 2y = 6, dividida por 2 en los dos miembros, es x + y = 3.",
+        "Las dos ecuaciones dicen lo mismo: cualquier par que sume 3 sirve (1 y 2, 0 y 3, …).",
+        "Tiene infinitas soluciones.",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-completar-con-solucion",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "La solución es x = 2. ¿Qué número va en el casillero?",
+      operacion: "□x² − 3 = 17",
+      tipoRespuesta: "completar",
+      respuesta: ["5"],
+      pistas: ["Reemplazá x por 2: x² = 4.", "□ · 4 − 3 = 17 → □ · 4 = 20."],
+      resolucion: [
+        "□ · 2² − 3 = 17 → □ · 4 − 3 = 17",
+        "□ · 4 = 20 → □ = 5",
+        "Verificamos: 5 · 2² − 3 = 20 − 3 = 17. ✓",
+      ],
+    },
+    {
       id: "ecuaciones-3-anio-problema-cine",
       nivel: "secundaria",
       tema: "Ecuaciones",
-      contexto:
-        "En el cine, 2 entradas de adulto y 3 de menor cuestan $9000, y 1 de adulto y 2 de menor cuestan $5000. ¿Cuánto cuesta cada entrada? Usá a para la de adulto y m para la de menor.",
+      contexto: "En el cine, 2 entradas de adulto y 3 de menor cuestan $9000, y 1 de adulto y 2 de menor cuestan $5000. ¿Cuánto cuesta cada entrada? Usá a para la de adulto y m para la de menor.",
       tipoRespuesta: "plantearEcuacion",
       tipoResultado: "sistema",
       incognitas: ["a", "m"],
@@ -86,6 +267,30 @@ const ecuaciones = {
       ],
     },
     {
+      id: "ecuaciones-3-anio-problema-gallinas-conejos",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "En un corral hay gallinas y conejos. En total hay 20 cabezas y 56 patas. ¿Cuántas gallinas y cuántos conejos hay? Usá g para las gallinas y c para los conejos.",
+      tipoRespuesta: "plantearEcuacion",
+      tipoResultado: "sistema",
+      incognitas: ["g", "c"],
+      planteo: ["g + c = 20", "2g + 4c = 56"],
+      respuesta: ["12", "8"],
+      pistasPlanteo: [
+        "Cada animal tiene una cabeza.",
+        "Las gallinas tienen 2 patas y los conejos 4.",
+      ],
+      pistas: [
+        "En la primera, dejá la g sola: g = 20 − c.",
+        "Reemplazá: 2(20 − c) + 4c = 56 → 40 + 2c = 56.",
+      ],
+      resolucion: [
+        "g = 20 − c",
+        "2(20 − c) + 4c = 56 → 40 + 2c = 56 → c = 8",
+        "g = 20 − 8 = 12. Verificamos: 12 · 2 + 8 · 4 = 24 + 32 = 56. ✓",
+      ],
+    },
+    {
       id: "ecuaciones-3-anio-problema-cuadrado",
       nivel: "secundaria",
       tema: "Ecuaciones",
@@ -94,8 +299,14 @@ const ecuaciones = {
       tipoResultado: "variasSoluciones",
       planteo: ["x² − 11 = 25"],
       respuesta: ["6", "-6"],
-      pistasPlanteo: ['"El cuadrado de un número" es x².', '"Menos 11, da 25": − 11 = 25.'],
-      pistas: ["Sumá 11 en los dos miembros: x² = 36.", "Acordate de que hay dos números."],
+      pistasPlanteo: [
+        '"El cuadrado de un número" es x².',
+        '"Menos 11, da 25": − 11 = 25.',
+      ],
+      pistas: [
+        "Sumá 11 en los dos miembros: x² = 36.",
+        "Acordate de que hay dos números.",
+      ],
       resolucion: ["x² − 11 + 11 = 25 + 11 → x² = 36", "x = 6 o x = −6"],
     },
   ],

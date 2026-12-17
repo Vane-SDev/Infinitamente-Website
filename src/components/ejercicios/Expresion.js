@@ -18,22 +18,21 @@ const TRAZOS = {
   ],
 };
 
+// El SVG va adentro de un span que se estira: así el trazo mide lo mismo que
+// lo que encierra (un SVG sin alto propio ocuparía 150px y agrandaría la cuenta).
 function Delimitador({ tipo, lado }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 10 100"
-      preserveAspectRatio="none"
-      className="w-2 sm:w-3 self-stretch shrink-0"
-    >
-      <path
-        d={TRAZOS[tipo][lado === "abre" ? 0 : 1]}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
+    <span aria-hidden="true" className="relative w-2 sm:w-3 self-stretch shrink-0">
+      <svg viewBox="0 0 10 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+        <path
+          d={TRAZOS[tipo][lado === "abre" ? 0 : 1]}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </span>
   );
 }
 
@@ -115,7 +114,7 @@ export default function Expresion({ texto, renderCasillero, alineacion = "center
         return (
           <span className="inline-flex items-center">
             {dibujarNumero(nodo.coef)}
-            {dibujar(nodo.valor)}
+            {dibujarLista([nodo.valor])}
           </span>
         );
       case "mixto":
