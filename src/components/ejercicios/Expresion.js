@@ -78,6 +78,7 @@ export default function Expresion({ texto, renderCasillero, alineacion = "center
   let indiceCasillero = 0;
 
   function dibujarNumero(nodo) {
+    if (/^[a-z]$/.test(nodo.valor)) return <span aria-hidden="true" className="italic">{nodo.valor}</span>;
     if (nodo.valor !== "□") return <span aria-hidden="true">{nodo.valor.replace("-", "−")}</span>;
     const indice = indiceCasillero++;
     if (renderCasillero) return renderCasillero(indice);

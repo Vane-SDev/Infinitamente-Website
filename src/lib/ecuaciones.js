@@ -133,3 +133,38 @@ export function evaluarOpcion(opcion, ejercicio) {
     ? { resultado: "correcto" }
     : { resultado: "incorrecto", clave: opcion };
 }
+
+// Inecuaciones: "x < 5", "x <= -3", "x ≤ −3" o dado vuelta, "5 > x".
+// La clave lleva el signo y el valor ("x ≥ -3") para los errores frecuentes.
+const DAR_VUELTA = { "<": ">", ">": "<", "≤": "≥", "≥": "≤" };
+
+export function evaluarDesigualdad(texto, ejercicio) {
+  const letra = letraDe(ejercicio);
+  const limpio = texto
+    .trim()
+    .toLowerCase()
+    .replace(/<=|=</g, "≤")
+    .replace(/>=|=>/g, "≥");
+  if (limpio === "") return { resultado: "invalido", error: "vacio" };
+  if (/^[^<>≤≥]*=[^<>≤≥]*$/.test(limpio)) return { resultado: "invalido", error: "conIgual" };
+
+  const partes = limpio.match(/^(.+?)\s*([<>≤≥])\s*(.+)$/);
+  if (!partes) return { resultado: "invalido", error: "formato" };
+  let [, izquierda, signo, derecha] = partes;
+  if (/^[a-z]$/.test(derecha) && !/^[a-z]$/.test(izquierda)) {
+    [izquierda, derecha] = [derecha, izquierda];
+    signo = DAR_VUELTA[signo];
+  }
+  if (!/^[a-z]$/.test(izquierda)) return { resultado: "invalido", error: "formato" };
+  if (izquierda !== letra) return { resultado: "invalido", error: "otraLetra" };
+
+  const numero = leerNumero(derecha, letra);
+  if (numero.error) return { resultado: "invalido", error: numero.error === "vacio" ? "formato" : numero.error };
+
+  const esperada = ejercicio.respuesta.replace(/<=/g, "≤").replace(/>=/g, "≥").match(/^[a-z]\s*([<>≤≥])\s*(.+)$/);
+  const clave = `${letra} ${signo} ${textoRacional(numero.valor)}`;
+  if (signo !== esperada[1] || !racionalesIguales(numero.valor, leerRacional(esperada[2]))) {
+    return { resultado: "incorrecto", clave };
+  }
+  return numero.simplificada ? { resultado: "correcto" } : { resultado: "equivalente", motivo: "sinSimplificar" };
+}
