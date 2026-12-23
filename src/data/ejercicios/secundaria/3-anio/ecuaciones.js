@@ -8,7 +8,7 @@ const ecuaciones = {
   slug: "ecuaciones",
   nombre: "Ecuaciones",
   descripcion:
-    "Denominadores, ecuaciones con potencias y raíces, sistemas de dos ecuaciones y problemas.",
+    "Denominadores, potencias y raíces, la exponencial, la cuadrática completa, sistemas, inecuaciones y problemas.",
   ejercicios: [
     {
       id: "ecuaciones-3-anio-denominadores",
@@ -155,6 +155,49 @@ const ecuaciones = {
       ],
     },
     {
+      id: "ecuaciones-3-anio-exponencial",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "Ahora la x está en el exponente. ¿Cuánto vale x?",
+      operacion: "2^x = 32",
+      tipoRespuesta: "solucion",
+      respuesta: "5",
+      erroresFrecuentes: {
+        "16": "Ojo: 2 · 16 = 32, pero acá el 2 no multiplica a la x: está elevado a la x. ¿Cuántas veces multiplicás el 2 por sí mismo para llegar a 32?",
+      },
+      pistas: [
+        "¿Cuántas veces tenés que multiplicar el 2 por sí mismo para llegar a 32?",
+        "2, 4, 8, 16, 32…",
+      ],
+      resolucion: [
+        "2 · 2 · 2 · 2 · 2 = 32, o sea 2⁵ = 32",
+        "Los dos miembros son potencias de 2 con la misma base, así que los exponentes son iguales: x = 5",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-cuadratica-completa",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: CONTEXTO_DOS,
+      operacion: "x² − 5x + 6 = 0",
+      tipoRespuesta: "variasSoluciones",
+      respuesta: ["2", "3"],
+      erroresFrecuentes: {
+        "-3 y -2": "Revisá los signos: en la fórmula va −b, y como b = −5, −b = 5.",
+      },
+      pistas: [
+        "Usá la fórmula resolvente: x = (−b ± √(b² − 4ac)) / 2a, con a = 1, b = −5 y c = 6.",
+        "b² − 4ac = 25 − 24 = 1, y √1 = 1.",
+      ],
+      resolucion: [
+        "a = 1, b = −5, c = 6",
+        "x = (5 ± √(25 − 24)) / 2 = (5 ± 1) / 2",
+        "x = 6/2 = 3 o x = 4/2 = 2",
+        "También sale buscando dos números que sumen 5 y multiplicados den 6: 2 y 3.",
+        "Verificamos: 3² − 5 · 3 + 6 = 0 ✓ y 2² − 5 · 2 + 6 = 0 ✓",
+      ],
+    },
+    {
       id: "ecuaciones-3-anio-sistema-suma",
       nivel: "secundaria",
       tema: "Ecuaciones",
@@ -240,6 +283,29 @@ const ecuaciones = {
         "□ · 2² − 3 = 17 → □ · 4 − 3 = 17",
         "□ · 4 = 20 → □ = 5",
         "Verificamos: 5 · 2² − 3 = 20 − 3 = 17. ✓",
+      ],
+    },
+    {
+      id: "ecuaciones-3-anio-inecuacion",
+      nivel: "secundaria",
+      tema: "Ecuaciones",
+      contexto: "Resolvé la inecuación. Para ≤ podés escribir <=, y para ≥, >=.",
+      operacion: "−2x + 5 ≥ 11",
+      tipoRespuesta: "desigualdad",
+      respuesta: "x ≤ -3",
+      erroresFrecuentes: {
+        "x ≥ -3": "Casi: al dividir los dos miembros por un número negativo, la desigualdad se da vuelta. Probá con x = 0: ¿cumple 5 ≥ 11?",
+        "x ≤ 3": "Revisá el signo del número: 6 dividido −2 da −3.",
+        "x < -3": "Casi: el −3 también cumple, porque −2 · (−3) + 5 = 11 y 11 ≥ 11. Revisá el signo.",
+      },
+      pistas: [
+        "Primero restá 5 en los dos miembros: −2x ≥ 6.",
+        "Dividí los dos miembros por −2. Ojo: al dividir por un número negativo, la desigualdad se da vuelta.",
+      ],
+      resolucion: [
+        "−2x + 5 − 5 ≥ 11 − 5 → −2x ≥ 6",
+        "Dividimos los dos miembros por −2 y damos vuelta la desigualdad: x ≤ −3",
+        "Por ejemplo, con x = −4: −2 · (−4) + 5 = 13 ≥ 11. ✓",
       ],
     },
     {
